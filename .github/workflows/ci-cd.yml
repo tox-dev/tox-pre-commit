@@ -577,6 +577,8 @@ jobs:
 
   notify-codecov:
     name: Coverage processing
+    permissions:
+      id-token: write
     if: >-
       !cancelled()
     runs-on: ubuntu-latest
@@ -596,7 +598,7 @@ jobs:
         fail_ci_if_error: >-
           ${{ fromJSON(needs.pre-setup.outputs.is-upstream-repository) }}
         run_command: send-notifications
-        token: ${{ secrets.CODECOV_TOKEN }}
+        use_oidc: true
 
   publish-pypi:
     name: >-
